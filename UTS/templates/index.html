@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drug Classification - Decision Tree</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f4f8;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+    header h1 { margin: 0; font-size: 28px; }
+    .container {
+      display: flex;
+      justify-content: space-around;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 1200px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      flex: 1;
+      margin: 10px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #4f46e5;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e0e7ff;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #1e3a8a;
+      text-align: center;
+    }
+    .tree img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💊 Drug Classification with Decision Tree</h1>
+  </header>
+  
+  <div class="container">
+    <!-- Input Form -->
+    <div class="card">
+      <h2>Masukkan Data Pasien</h2>
+      <form method="POST" action="/predict">
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Sex</label>
+        <select name="sex">
+          <option value="M">Male</option>
+          <option value="F">Female</option>
+        </select>
+
+        <label>Blood Pressure</label>
+        <select name="bp">
+          <option value="LOW">Low</option>
+          <option value="NORMAL">Normal</option>
+          <option value="HIGH">High</option>
+        </select>
+
+        <label>Cholesterol</label>
+        <select name="chol">
+          <option value="NORMAL">Normal</option>
+          <option value="HIGH">High</option>
+        </select>
+
+        <label>Na_to_K ratio</label>
+        <input type="number" step="0.01" name="na_to_k" required>
+
+        <button type="submit">🔮 Predict</button>
+      </form>
+
+      {% if prediction %}
+      <div class="result">
+        Hasil Prediksi Obat: {{ prediction }}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Decision Tree Visualization -->
+    <div class="card tree">
+      <h2>Visualisasi Decision Tree</h2>
+      <img src="/static/tree.png" alt="Decision Tree">
+    </div>
+  </div>
+</body>
+</html>
